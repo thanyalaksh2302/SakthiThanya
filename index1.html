@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakthi ❤️ Thanya</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating Background */
+.floating {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px #ff4da6);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    max-width: 650px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.names {
+    font-size: 20px;
+    color: #d63384;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+}
+
+#yesBtn {
+    background-color: #d63384;
+    color: white;
+    left: 40%;
+}
+
+#noBtn {
+    background-color: #6c757d;
+    color: white;
+    left: 60%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="names">Sakthi ❤️ Thanya</div>
+
+    <p>
+    I want to tell you something honestly. 💬 <br><br>
+
+    Sometimes I feel like you think I don’t love you as much as you love me… but that’s really not true. 🤍 
+    I may not always express it loudly or in big ways, but my feelings for you are real and sincere. ❤️ <br><br>
+
+    You mean a lot to me. I feel safe with you 🫶, I respect you, and I truly care about you. 
+    Just because I’m a little quieter with my emotions doesn’t mean they’re not there. 🌸 <br><br>
+
+    I’m really happy that it’s you. And I’m choosing you with my whole heart. ❤️✨
+    </p>
+
+    <h3>Will You Be My Valentine? 💞</h3>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+        <button id="noBtn">No 🤍</button>
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+/* Run away button */
+function moveButton() {
+    const card = document.querySelector(".card");
+    const rect = card.getBoundingClientRect();
+
+    const x = Math.random() * (rect.width - 100);
+    const y = Math.random() * 40;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+/* Yes Click */
+function yesClicked() {
+    document.body.innerHTML = `
+        <div style="display:flex; justify-content:center; align-items:center; height:100vh; font-family:Segoe UI; background:linear-gradient(135deg,#ffdde1,#ee9ca7); text-align:center;">
+            <div>
+                <h1 style="color:#d63384;">Sakthi ❤️ Thanya</h1>
+                <h2 style="color:#d63384;">Forever begins with trust ✨</h2>
+                <p style="font-size:18px;">Thank you for believing in my love. I truly love you. ❤️😘</p>
+            </div>
+        </div>
+    `;
+}
+
+/* Floating Hearts + Kissing Emojis */
+function createFloating() {
+    const symbols = ["❤️", "😘", "💖", "💕"];
+    const element = document.createElement("div");
+    element.classList.add("floating");
+    element.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    element.style.left = Math.random() * 100 + "vw";
+    element.style.animationDuration = (4 + Math.random() * 4) + "s";
+    element.style.fontSize = (20 + Math.random() * 30) + "px";
+
+    document.body.appendChild(element);
+
+    setTimeout(() => {
+        element.remove();
+    }, 8000);
+}
+
+setInterval(createFloating, 400);
+</script>
+
+</body>
+</html>
